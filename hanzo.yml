@@ -34,4 +34,10 @@ images:
 site:
   slug: ads
   dir: dist
+  # The publish job runs no test gate, so it builds the export itself.
+  build: |
+    corepack enable
+    pnpm install --frozen-lockfile
+    pnpm build
+    test -s dist/index.html
   on: [main]
