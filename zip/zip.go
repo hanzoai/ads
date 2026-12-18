@@ -1,5 +1,5 @@
 // Package zip wires the unified ads engine as a first-class plugin for api.hanzo.ai
-// (/v1/ads and /v1/ad) using the ZIP framework (github.com/zap-proto/zip).
+// (/v1/ads and /v1/ad) using the ZIP framework (zap-proto.io/zip).
 //
 // By declaring operations as TYPED ops on the ZIP router, every operation
 // automatically projects to:
@@ -18,7 +18,7 @@ import (
 
 	"github.com/hanzoai/ads"
 	"github.com/hanzoai/ads/ga4"
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 // Plugin represents the active ads service state.
@@ -79,22 +79,22 @@ func (p *Plugin) seedDemoCampaigns() {
 }
 
 // Mount wires all typed ads endpoints onto the router group (e.g. /v1/ads).
-func (p *Plugin) Mount(r zip.Router) {
+func (p *Plugin) Mount(r *zip.Group) {
 	o := &ops{p: p}
 
-	zip.Get(r, "/summary", o.Summary)
-	zip.Get(r, "/campaigns", o.ListCampaigns)
-	zip.Post(r, "/campaigns", o.CreateCampaign, zip.WithStatus(http.StatusCreated))
-	zip.Get(r, "/campaigns/:id", o.GetCampaign)
-	zip.Put(r, "/campaigns/:id", o.UpdateCampaign)
-	zip.Delete(r, "/campaigns/:id", o.DeleteCampaign, zip.WithStatus(http.StatusNoContent))
+	r.Get("/summary", o.Summary)
+	r.Get("/campaigns", o.ListCampaigns)
+	r.Post("/campaigns", o.CreateCampaign, zip.WithStatus(http.StatusCreated))
+	r.Get("/campaigns/:id", o.GetCampaign)
+	r.Put("/campaigns/:id", o.UpdateCampaign)
+	r.Delete("/campaigns/:id", o.DeleteCampaign, zip.WithStatus(http.StatusNoContent))
 
-	zip.Get(r, "/insights", o.GetInsights)
-	zip.Post(r, "/keywords", o.KeywordResearch)
-	zip.Get(r, "/ga4", o.GetGA4Report)
-	zip.Get(r, "/roas", o.GetCrossPlatformROAS)
-	zip.Post(r, "/adsets", o.CreateAdSet, zip.WithStatus(http.StatusCreated))
-	zip.Post(r, "/creatives", o.CreateCreative, zip.WithStatus(http.StatusCreated))
+	r.Get("/insights", o.GetInsights)
+	r.Post("/keywords", o.KeywordResearch)
+	r.Get("/ga4", o.GetGA4Report)
+	r.Get("/roas", o.GetCrossPlatformROAS)
+	r.Post("/adsets", o.CreateAdSet, zip.WithStatus(http.StatusCreated))
+	r.Post("/creatives", o.CreateCreative, zip.WithStatus(http.StatusCreated))
 }
 
 // MountAndList is a direct helper for programmatic listing.

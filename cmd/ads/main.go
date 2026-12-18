@@ -16,7 +16,7 @@ import (
 	"github.com/hanzoai/ads/mcp"
 	"github.com/hanzoai/ads/meta"
 	adszip "github.com/hanzoai/ads/zip"
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 func main() {

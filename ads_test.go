@@ -16,7 +16,7 @@ import (
 	"github.com/hanzoai/ads/tiktok"
 	"github.com/hanzoai/ads/x"
 	adszip "github.com/hanzoai/ads/zip"
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 func TestNormalizePlatform(t *testing.T) {
