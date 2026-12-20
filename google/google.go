@@ -173,7 +173,7 @@ func (c *Client) GenerateKeywordIdeas(ctx context.Context, token, customerID str
 
 	var out struct {
 		Results []struct {
-			Text             string `json:"text"`
+			Text               string `json:"text"`
 			KeywordIdeaMetrics struct {
 				AvgMonthlySearches string `json:"avgMonthlySearches"`
 				Competition        string `json:"competition"`

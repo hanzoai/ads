@@ -38,10 +38,10 @@ func NewClient() *Client {
 
 // MetaError represents a structured Graph API error envelope.
 type MetaError struct {
-	Message   string `json:"message"`
-	Type      string `json:"type"`
-	Code      int    `json:"code"`
-	ErrorSubcode int `json:"error_subcode"`
+	Message      string `json:"message"`
+	Type         string `json:"type"`
+	Code         int    `json:"code"`
+	ErrorSubcode int    `json:"error_subcode"`
 }
 
 // CreateCampaignParams holds parameters for creating a Meta campaign.
@@ -220,17 +220,17 @@ func (c *Client) GetInsights(ctx context.Context, token, objectID, datePreset st
 	}
 
 	return &ads.Insights{
-		Platform:     ads.PlatformMeta,
-		CampaignID:   objectID,
-		DateStart:    datePreset,
-		SpendCents:   int64(spendDollars*100 + 0.5),
-		Impressions:  impressions,
-		Clicks:       clicks,
-		CTR:          ctr,
-		CPC:          cpc,
-		CPM:          cpm,
-		Conversions:  conversions,
-		ROAS:         roas,
+		Platform:    ads.PlatformMeta,
+		CampaignID:  objectID,
+		DateStart:   datePreset,
+		SpendCents:  int64(spendDollars*100 + 0.5),
+		Impressions: impressions,
+		Clicks:      clicks,
+		CTR:         ctr,
+		CPC:         cpc,
+		CPM:         cpm,
+		Conversions: conversions,
+		ROAS:        roas,
 	}, nil
 }
 

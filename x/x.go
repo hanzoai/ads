@@ -36,13 +36,13 @@ func NewClient() *Client {
 
 // CreateCampaignParams holds fields to create a campaign on X Ads.
 type CreateCampaignParams struct {
-	AccountID           string
-	Name                string
-	Objective           string // WEBSITE_CLICKS, REACH, ENGAGEMENTS, APP_INSTALLS
-	DailyBudgetCents    int64
-	TotalBudgetCents    int64
-	EntityStatus        string // ACTIVE, PAUSED
-	StartTime           time.Time
+	AccountID        string
+	Name             string
+	Objective        string // WEBSITE_CLICKS, REACH, ENGAGEMENTS, APP_INSTALLS
+	DailyBudgetCents int64
+	TotalBudgetCents int64
+	EntityStatus     string // ACTIVE, PAUSED
+	StartTime        time.Time
 }
 
 // CreateCampaign creates a campaign under the specified X Ads account.
@@ -59,10 +59,10 @@ func (c *Client) CreateCampaign(ctx context.Context, token string, p CreateCampa
 	}
 
 	payload := map[string]any{
-		"name":                p.Name,
-		"funding_instrument_id": "",
+		"name":                            p.Name,
+		"funding_instrument_id":           "",
 		"daily_budget_amount_local_micro": p.DailyBudgetCents * 10000,
-		"entity_status":       status,
+		"entity_status":                   status,
 	}
 
 	data, err := json.Marshal(payload)

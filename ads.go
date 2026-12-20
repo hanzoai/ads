@@ -4,13 +4,13 @@
 //
 // It serves as the native Go foundation for api.hanzo.ai (/v1/ads and /v1/ad),
 // delivering:
-//   1. Cross-network campaign lifecycle management (create, update, pause, delete, launch)
-//   2. Ad set, targeting, and creative composition (Search, Display, Social, Video)
-//   3. Keyword planning and search query intelligence (GAQL)
-//   4. Audience synchronization (Custom, Lookalike, Customer Match)
-//   5. Performance reporting, unified ROAS, and GA4 conversion attribution
-//   6. Native Model Context Protocol (MCP) server for AI assistants (Claude, Cursor, ChatGPT)
-//   7. CLI tooling and ZIP framework typed ops for zero-overhead projection.
+//  1. Cross-network campaign lifecycle management (create, update, pause, delete, launch)
+//  2. Ad set, targeting, and creative composition (Search, Display, Social, Video)
+//  3. Keyword planning and search query intelligence (GAQL)
+//  4. Audience synchronization (Custom, Lookalike, Customer Match)
+//  5. Performance reporting, unified ROAS, and GA4 conversion attribution
+//  6. Native Model Context Protocol (MCP) server for AI assistants (Claude, Cursor, ChatGPT)
+//  7. CLI tooling and ZIP framework typed ops for zero-overhead projection.
 package ads
 
 import (
@@ -118,14 +118,14 @@ type Creative struct {
 
 // Keyword represents keyword research data from Google Keyword Planner or GAQL.
 type Keyword struct {
-	Text                string  `json:"text"`
-	MatchType           string  `json:"matchType"` // EXACT, PHRASE, BROAD
-	MonthlySearches     int64   `json:"monthlySearches"`
-	Competition         string  `json:"competition"` // LOW, MEDIUM, HIGH
-	CompetitionIndex    int     `json:"competitionIndex"`
-	LowTopPageBidCents  int64   `json:"lowTopPageBidCents"`
-	HighTopPageBidCents int64   `json:"highTopPageBidCents"`
-	SuggestedBidCents   int64   `json:"suggestedBidCents"`
+	Text                string `json:"text"`
+	MatchType           string `json:"matchType"` // EXACT, PHRASE, BROAD
+	MonthlySearches     int64  `json:"monthlySearches"`
+	Competition         string `json:"competition"` // LOW, MEDIUM, HIGH
+	CompetitionIndex    int    `json:"competitionIndex"`
+	LowTopPageBidCents  int64  `json:"lowTopPageBidCents"`
+	HighTopPageBidCents int64  `json:"highTopPageBidCents"`
+	SuggestedBidCents   int64  `json:"suggestedBidCents"`
 }
 
 // Audience represents a custom, lookalike, or remarketing audience segment.
@@ -159,16 +159,16 @@ type Insights struct {
 
 // GA4Report captures Google Analytics 4 sessions, conversions, and traffic data.
 type GA4Report struct {
-	PropertyID          string            `json:"propertyId"`
-	DateRange           string            `json:"dateRange"`
-	ActiveUsers         int64             `json:"activeUsers"`
-	Sessions            int64             `json:"sessions"`
-	ScreenPageViews     int64             `json:"screenPageViews"`
-	Conversions         int64             `json:"conversions"`
-	PurchaseRevenue     float64           `json:"purchaseRevenue"`
-	BounceRate          float64           `json:"bounceRate"`
-	TopChannels         []ChannelShare    `json:"topChannels"`
-	RealtimeActiveUsers int64             `json:"realtimeActiveUsers,omitempty"`
+	PropertyID          string         `json:"propertyId"`
+	DateRange           string         `json:"dateRange"`
+	ActiveUsers         int64          `json:"activeUsers"`
+	Sessions            int64          `json:"sessions"`
+	ScreenPageViews     int64          `json:"screenPageViews"`
+	Conversions         int64          `json:"conversions"`
+	PurchaseRevenue     float64        `json:"purchaseRevenue"`
+	BounceRate          float64        `json:"bounceRate"`
+	TopChannels         []ChannelShare `json:"topChannels"`
+	RealtimeActiveUsers int64          `json:"realtimeActiveUsers,omitempty"`
 }
 
 // ChannelShare represents attribution traffic and conversion breakdown.
@@ -181,15 +181,15 @@ type ChannelShare struct {
 
 // CrossPlatformROAS evaluates omnichannel advertising return across all networks.
 type CrossPlatformROAS struct {
-	DateRange             string                    `json:"dateRange"`
-	TotalSpendCents       int64                     `json:"totalSpendCents"`
-	TotalRevenueCents     int64                     `json:"totalRevenueCents"`
-	BlendedROAS           float64                   `json:"blendedRoas"`
-	BlendedCPA            float64                   `json:"blendedCpa"`
-	TopPlatform           string                    `json:"topPlatform"`
-	Platforms             map[string]PlatformROAS   `json:"platforms"`
-	RecommendedAllocation map[string]float64        `json:"recommendedAllocation"`
-	OptimizationSummary   string                    `json:"optimizationSummary"`
+	DateRange             string                  `json:"dateRange"`
+	TotalSpendCents       int64                   `json:"totalSpendCents"`
+	TotalRevenueCents     int64                   `json:"totalRevenueCents"`
+	BlendedROAS           float64                 `json:"blendedRoas"`
+	BlendedCPA            float64                 `json:"blendedCpa"`
+	TopPlatform           string                  `json:"topPlatform"`
+	Platforms             map[string]PlatformROAS `json:"platforms"`
+	RecommendedAllocation map[string]float64      `json:"recommendedAllocation"`
+	OptimizationSummary   string                  `json:"optimizationSummary"`
 }
 
 // PlatformROAS details per-network metrics.

@@ -36,12 +36,12 @@ func NewClient() *Client {
 
 // CreateCampaignParams defines options for TikTok campaign creation.
 type CreateCampaignParams struct {
-	AdvertiserID     string
-	CampaignName     string
-	ObjectiveType    string // TRAFFIC, CONVERSIONS, LEAD_GENERATION, REACH
-	BudgetMode       string // BUDGET_MODE_DAY, BUDGET_MODE_TOTAL, BUDGET_MODE_INFINITE
-	BudgetCents      int64
-	OperationStatus  string // ENABLE, DISABLE
+	AdvertiserID    string
+	CampaignName    string
+	ObjectiveType   string // TRAFFIC, CONVERSIONS, LEAD_GENERATION, REACH
+	BudgetMode      string // BUDGET_MODE_DAY, BUDGET_MODE_TOTAL, BUDGET_MODE_INFINITE
+	BudgetCents     int64
+	OperationStatus string // ENABLE, DISABLE
 }
 
 // CreateCampaign creates a campaign on TikTok Business.
@@ -137,8 +137,8 @@ func (c *Client) PauseCampaign(ctx context.Context, token, advertiserID, campaig
 	endpoint := fmt.Sprintf("%s/campaign/status/update/", c.BaseURL)
 
 	payload := map[string]any{
-		"advertiser_id":   advertiserID,
-		"campaign_ids":    []string{campaignID},
+		"advertiser_id":    advertiserID,
+		"campaign_ids":     []string{campaignID},
 		"operation_status": "DISABLE",
 	}
 	data, _ := json.Marshal(payload)
