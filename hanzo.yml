@@ -6,15 +6,16 @@ test:
   - name: install
     run: |
       set -e
-      corepack enable
-      pnpm install --frozen-lockfile
+      command -v bun >/dev/null 2>&1 || { curl -fsSL https://bun.sh/install | bash; export PATH="$HOME/.bun/bin:$PATH"; }
+      bun install
 
   # The image's build line, run first. A vite build that emits nothing still
   # exits 0, hence the file tests.
   - name: build
     run: |
       set -e
-      pnpm build
+      export PATH="$HOME/.bun/bin:$PATH"
+      bun run build
       test -s dist/index.html
       test -d dist/assets
 
@@ -33,11 +34,12 @@ images:
 # lane above goes when the ads Deployment does.
 site:
   slug: ads
+  stream: true
   dir: dist
   # The publish job runs no test gate, so it builds the export itself.
   build: |
-    corepack enable
-    pnpm install --frozen-lockfile
-    pnpm build
+    command -v bun >/dev/null 2>&1 || { curl -fsSL https://bun.sh/install | bash; export PATH="$HOME/.bun/bin:$PATH"; }
+    bun install
+    bun run build
     test -s dist/index.html
   on: [main]
